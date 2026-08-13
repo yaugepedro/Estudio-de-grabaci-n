@@ -118,6 +118,7 @@ namespace EstudioGrabacionCRUD.Controllers
 
         // DELETE: api/sesiones/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteSesion(int id)
         {
             var sesion = await _context.Sesiones.FindAsync(id);

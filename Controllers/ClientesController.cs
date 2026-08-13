@@ -73,6 +73,7 @@ namespace EstudioGrabacionCRUD.Controllers
 
         // DELETE: api/clientes/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteCliente(int id)
         {
             var cliente = await _context.Clientes.FindAsync(id);

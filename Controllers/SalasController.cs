@@ -65,6 +65,7 @@ namespace EstudioGrabacionCRUD.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteSala(int id)
         {
             var sala = await _context.Salas.FindAsync(id);

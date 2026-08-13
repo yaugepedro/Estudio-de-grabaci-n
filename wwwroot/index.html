@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Estudio de Grabación</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">🎙️ <span>Estudio Rec</span></div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <span class="nav-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="clientes" onclick="switchTab('clientes')">
+                    <span class="nav-icon">👤</span> Clientes
+                </button>
+                <button class="nav-btn" data-tab="salas" onclick="switchTab('salas')">
+                    <span class="nav-icon">🚪</span> Salas
+                </button>
+                <button class="nav-btn" data-tab="ingenieros" onclick="switchTab('ingenieros')">
+                    <span class="nav-icon">🎧</span> Ingenieros
+                </button>
+                <button class="nav-btn" data-tab="sesiones" onclick="switchTab('sesiones')">
+                    <span class="nav-icon">📅</span> Sesiones
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="main-area">
+            <header class="topbar">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="user-info">
+                    <span id="userLabel"></span>
+                    <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- DASHBOARD -->
+                <div class="section active" id="section-dashboard">
+                    <div class="stats-grid" id="statsGrid">
+                        <p class="empty-msg">Cargando estadísticas...</p>
+                    </div>
+                </div>
+
+                <!-- CLIENTES -->
+                <div class="section" id="section-clientes">
+                    <div class="section-header">
+                        <h3>Clientes</h3>
+                        <div class="header-actions">
+                            <input type="text" class="search-input" placeholder="Buscar cliente..." oninput="filterTable('clientes', this.value)" />
+                            <button class="btn-add" onclick="openModal('clientes')">+ Nuevo Cliente</button>
+                        </div>
+                    </div>
+                    <div id="table-clientes"></div>
+                </div>
+
+                <!-- SALAS -->
+                <div class="section" id="section-salas">
+                    <div class="section-header">
+                        <h3>Salas</h3>
+                        <div class="header-actions">
+                            <input type="text" class="search-input" placeholder="Buscar sala..." oninput="filterTable('salas', this.value)" />
+                            <button class="btn-add" onclick="openModal('salas')">+ Nueva Sala</button>
+                        </div>
+                    </div>
+                    <div id="table-salas"></div>
+                </div>
+
+                <!-- INGENIEROS -->
+                <div class="section" id="section-ingenieros">
+                    <div class="section-header">
+                        <h3>Ingenieros de Sonido</h3>
+                        <div class="header-actions">
+                            <input type="text" class="search-input" placeholder="Buscar ingeniero..." oninput="filterTable('ingenieros', this.value)" />
+                            <button class="btn-add" onclick="openModal('ingenieros')">+ Nuevo Ingeniero</button>
+                        </div>
+                    </div>
+                    <div id="table-ingenieros"></div>
+                </div>
+
+                <!-- SESIONES -->
+                <div class="section" id="section-sesiones">
+                    <div class="section-header">
+                        <h3>Sesiones (Reservas)</h3>
+                        <div class="header-actions">
+                            <input type="text" class="search-input" placeholder="Buscar sesión..." oninput="filterTable('sesiones', this.value)" />
+                            <button class="btn-add" onclick="openModal('sesiones')">+ Nueva Sesión</button>
+                        </div>
+                    </div>
+                    <div id="table-sesiones"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- MODAL genérico (crear/editar) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <h3 id="modalTitle">Nuevo registro</h3>
+            <form id="modalForm" novalidate></form>
+        </div>
+    </div>
+
+    <!-- MODAL de confirmación -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <div class="confirm-icon">🗑️</div>
+            <h3>¿Eliminar este registro?</h3>
+            <p>Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeConfirm(false)">Cancelar</button>
+                <button type="button" class="btn-danger" onclick="closeConfirm(true)">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

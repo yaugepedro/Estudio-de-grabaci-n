@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using EstudioGrabacionCRUD.Data;
 using EstudioGrabacionCRUD.Models;
@@ -7,6 +8,7 @@ namespace EstudioGrabacionCRUD.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class IngenierosController : ControllerBase
     {
         private readonly EstudioContext _context;
@@ -63,6 +65,7 @@ namespace EstudioGrabacionCRUD.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteIngeniero(int id)
         {
             var ingeniero = await _context.Ingenieros.FindAsync(id);

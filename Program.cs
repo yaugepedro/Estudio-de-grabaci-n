@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using System.Text.Json;
 using EstudioGrabacionCRUD.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -88,6 +89,28 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// ============ MANEJO GLOBAL DE ERRORES ============
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = 500;
+        context.Response.ContentType = "application/json";
+
+        var errorFeature = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>();
+        var isDev = app.Environment.IsDevelopment();
+
+        var respuesta = new
+        {
+            mensaje = "Ocurrió un error inesperado en el servidor. Por favor intenta de nuevo.",
+            detalle = isDev ? errorFeature?.Error.Message : null
+        };
+
+        await context.Response.WriteAsync(JsonSerializer.Serialize(respuesta));
+    });
+});
+// ====================================================
 
 // Pipeline HTTP
 if (app.Environment.IsDevelopment())

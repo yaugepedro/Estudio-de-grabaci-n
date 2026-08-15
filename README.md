@@ -63,11 +63,3 @@ EstudioGrabacionCRUD/
 - Al eliminar una sala o un cliente que tiene sesiones asociadas, la operación se restringe (no se permite el borrado en cascada) para no perder el historial de reservas.
 - Si se elimina un ingeniero de sonido, las sesiones que tenía asignadas quedan sin ingeniero (no se eliminan).
 
-## Próximos pasos sugeridos (para tu proyecto final)
-- Documentar esto en tu entregable (portada, objetivo, alcance, etc.), siguiendo el formato exigido: Calibri 11, títulos Calibri Light 16, interlineado sencillo, párrafos justificados, hojas numeradas.
-- Definir las historias de usuario Scrum a partir de cada endpoint (ej: "Como cliente quiero reservar una sala para poder grabar mi sesión").
-- Definir épicas agrupando las historias relacionadas (ej: Épica "Gestión de Reservas", Épica "Gestión de Personal").
-- Escribir pruebas unitarias/automatizadas sobre los controllers (xUnit + Moq, o pruebas de integración con `WebApplicationFactory`).
-- Subir el código a un repositorio Git (GitHub o Azure DevOps) para el link funcional que pide la rúbrica.
-- Crear un tablero en Jira o Azure DevOps con las historias de usuario y story points asignados.
-- Grabar el video demostrativo mostrando el CRUD funcionando desde Swagger o Postman.

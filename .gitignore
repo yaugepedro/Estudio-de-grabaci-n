@@ -2,4 +2,6 @@ bin/
 obj/
 .vs/
 *.user
-appsettings.Development.jsongit status
+appsettings.Development.json
+EstudioGrabacionCRUD.Tests/bin/
+EstudioGrabacionCRUD.Tests/obj/
